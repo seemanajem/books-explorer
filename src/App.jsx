@@ -1,15 +1,40 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+
+import Home from "./pages/Home.jsx";
+import Books from "./pages/Books.jsx";
+import BookDetails from "./pages/BookDetails.jsx";
+import Navbar from "./components/Navbar.jsx";
+import Footer from "./components/Footer.jsx";
+
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  
+
 
   return (
     <>
-     <p>hi wassup </p>
+    
+   {/* <Home/> */}
+  
+
+  <Router>
+
+
+
+  
+   <Navbar />
+ <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/books" element={<Books />} />
+            <Route path="/books/:id" element={<BookDetails/>} />
+            
+
+
+    </Routes>
+ <Footer />
+
+ </Router>
     </>
   )
 }
